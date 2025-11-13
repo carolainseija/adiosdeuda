@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adiós Deuda | Uruguay</title>
+  <meta name="description" content="Adiós Deuda te ayuda a ordenar y negociar tus deudas en Uruguay. Completás tus datos, consultamos tu deuda en el sistema y te mostramos opciones reales para resolverla." />
+  <style>
+    :root {
+      --color-bg: #050816;
+      --color-primary: #4f46e5;
+      --color-primary-soft: #818cf8;
+      --color-accent: #f97316;
+      --color-accent-soft: #fed7aa;
+      --color-card: #0b1220;
+      --color-text: #e5e7eb;
+      --color-muted: #9ca3af;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #111827 0, #020617 45%, #000 100%);
+      color: var(--color-text);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to right, rgba(15,23,42,0.92), rgba(15,23,42,0.7));
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-wrap img { height: 110px; }
+    .logo-text-main { font-weight: 700; letter-spacing: 0.02em; font-size: 20px; }
+    .logo-text-sub { font-size: 12px; color: var(--color-muted); }
+
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    .btn, button { font-family: inherit; }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--color-accent), #fb7185);
+      color: #0f172a;
+      box-shadow: 0 12px 30px rgba(248,113,113,0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.02);
+      filter: brightness(1.03);
+      box-shadow: 0 18px 45px rgba(248,113,113,0.6);
+    }
+
+    .btn-ghost {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      cursor: pointer;
+      background: transparent;
+      color: var(--color-text);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 30px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .hero-copy-eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.7);
+      border: 1px solid rgba(249,115,22,0.5);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 3.1vw + 1.5rem, 3.4rem);
+      line-height: 1.1;
+      margin: 16px 0 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--color-primary-soft), #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle { font-size: 16px; color: var(--color-muted); max-width: 480px; }
+
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+
+    .badge {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px dashed rgba(148,163,184,0.6);
+      color: var(--color-muted);
+    }
+
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; align-items: center; }
+    .hero-note { font-size: 12px; color: var(--color-muted); margin-top: 10px; }
+
+    /* FORM CARD */
+    .hero-form-card {
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.2), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(249,115,22,0.2), transparent 55%),
+                  var(--color-card);
+      border-radius: 24px;
+      padding: 22px 22px 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148,163,184,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-form-tag { font-size: 11px; color: var(--color-muted); margin-bottom: 4px; }
+    .hero-form-title { font-size: 18px; font-weight: 600; margin-bottom: 3px; }
+    .hero-form-sub { font-size: 13px; color: var(--color-muted); margin-bottom: 18px; }
+
+    .form-grid { display: grid; gap: 12px; }
+
+    label {
+      font-size: 12px;
+      color: var(--color-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.55);
+      background: rgba(15,23,42,0.8);
+      color: var(--color-text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--color-primary-soft);
+      box-shadow: 0 0 0 1px rgba(129,140,248,0.5);
+      background: rgba(15,23,42,0.95);
+    }
+
+    .legal { margin-top: 8px; font-size: 10px; color: var(--color-muted); }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 4px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(135deg,var(--color-primary),var(--color-primary-soft));
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 14px 32px rgba(79,70,229,0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-full:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 18px 42px rgba(79,70,229,0.6);
+      filter: brightness(1.05);
+    }
+
+    /* SECTIONS */
+    .section { margin-top: 70px; }
+    .section-title { font-size: 26px; margin-bottom: 10px; }
+    .section-sub { font-size: 14px; color: var(--color-muted); max-width: 520px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .card {
+      background: rgba(15,23,42,0.95);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(148,163,184,0.45);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-pill {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .card h3 { font-size: 16px; margin: 0 0 6px; }
+    .card p { font-size: 13px; color: var(--color-muted); margin: 0; }
+
+    .steps-list { margin-top: 18px; list-style: none; padding: 0; }
+    .steps-list li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--color-muted); }
+
+    .step-index {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(79,70,229,0.24);
+      border: 1px solid rgba(129,140,248,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--color-primary-soft);
+      flex-shrink: 0;
+    }
+
+    .cta-section {
+      margin-top: 80px;
+      text-align: center;
+      padding: 26px 18px 28px;
+      border-radius: 30px;
+      background: radial-gradient(circle at top, rgba(79,70,229,0.35), transparent 55%),
+                  radial-gradient(circle at bottom, rgba(248,113,113,0.32), transparent 55%),
+                  #020617;
+      border: 1px solid rgba(148,163,184,0.6);
+      box-shadow: 0 18px 55px rgba(15,23,42,0.9);
+    }
+
+    .cta-section h2 { font-size: 24px; margin-bottom: 6px; }
+    .cta-section p { font-size: 14px; color: var(--color-muted); margin-bottom: 16px; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .faq-item {
+      background: rgba(15,23,42,0.9);
+      border-radius: 16px;
+      padding: 14px 16px 16px;
+      border: 1px solid rgba(75,85,99,0.7);
+    }
+
+    .faq-q { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .faq-a { font-size: 13px; color: var(--color-muted); }
+
+    footer {
+      margin-top: 70px;
+      padding: 22px 20px 26px;
+      border-top: 1px solid rgba(55,65,81,0.7);
+      font-size: 11px;
+      color: var(--color-muted);
+      text-align: center;
+    }
+
+    footer a { color: var(--color-accent-soft); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .modal {
+      background: #020617;
+      border-radius: 22px;
+      max-width: 480px;
+      width: 92%;
+      padding: 20px 20px 18px;
+      border: 1px solid rgba(148,163,184,0.7);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.9);
+    }
+
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .modal-title { font-size: 18px; font-weight: 600; }
+    .modal-close { border: none; background: transparent; color: var(--color-muted); cursor: pointer; font-size: 18px; }
+
+    .modal-body { font-size: 13px; color: var(--color-muted); }
+
+    .modal-options { margin-top: 12px; display: grid; gap: 8px; }
+
+    .modal-option-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      padding: 9px 12px;
+      background: rgba(15,23,42,0.95);
+      cursor: pointer;
+      font-size: 13px;
+      text-align: left;
+      color: var(--color-text);
+    }
+
+    .modal-option-btn:hover { border-color: var(--color-primary-soft); }
+
+    .offer-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(75,85,99,0.9); }
+    .offer-box label { margin-bottom: 6px; }
+    .offer-box input { margin-bottom: 8px; }
+
+    .payment-info { margin-top: 10px; font-size: 12px; color: var(--color-accent-soft); }
+
+    /* RESPONSIVE */
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-form-card { order: -1; }
+      .nav { padding-inline: 14px; }
+      main { padding-inline: 16px; }
+    }
+
+    @media (max-width: 520px) {
+      .logo-wrap img { height: 44px; }
+      .hero { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo-wrap">
+        <img src="logo-adios-deuda.png" alt="Adiós Deuda" />
+        <div>
+          <div class="logo-text-main">Adiós Deuda</div>
+          <div class="logo-text-sub">Porque merecés vivir sin deudas.</div>
+        </div>
+      </div>
+      <div class="nav-cta">
+        <button class="btn-ghost" onclick="scrollToForm()">¿Cómo funciona?</button>
+        <button class="btn-primary" onclick="scrollToForm()">Resolver mi deuda</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="hero-copy-eyebrow">Menos presión · Más aire</div>
+        <h1>Dejá de pelear con tus cuentas y <span>empezá a resolver tu deuda</span>.</h1>
+        <p class="hero-subtitle">
+          Si vivís en Uruguay y tenés deudas con tarjetas, préstamos o casas de crédito, acá podés ver cuánto debés hoy y qué opciones tenés para ponerte al día.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">Pensado para personas en Uruguay</div>
+          <div class="badge">Consulta sin costo</div>
+          <div class="badge">Opciones de pago claras</div>
+        </div>
+
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="scrollToForm()">Resolver mi deuda</button>
+          <button class="btn-ghost" onclick="scrollToForm()">Ver cuánto debo</button>
+        </div>
+        <p class="hero-note">Solo te pedimos mail, celular y cédula. El sistema busca tu deuda y te muestra alternativas en pantalla.</p>
+      </div>
+
+      <!-- FORMULARIO CRM -->
+      <div class="hero-form-card" id="formulario">
+        <div class="hero-form-tag">Uruguay · Paso 1</div>
+        <div class="hero-form-title">Contanos quién sos y buscamos tu deuda</div>
+        <div class="hero-form-sub">Con estos datos el sistema identifica tu ficha y consulta el saldo de tu deuda en pesos uruguayos.</div>
+
+        <form id="crmForm">
+          <div class="form-grid">
+            <div>
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" placeholder="Ej: nombre@mail.com" required />
+            </div>
+            <div>
+              <label for="telefono">Celular de contacto</label>
+              <input id="telefono" name="telefono" type="tel" placeholder="Ej: 09X XXX XXX" required />
+            </div>
+            <div>
+              <label for="cedula">Número de cédula</label>
+              <input id="cedula" name="cedula" type="text" placeholder="Ej: 4.123.456-7" required />
+            </div>
+
+            <button type="submit" class="btn-full">Consultar mi deuda y ver opciones</button>
+          </div>
+
+          <div class="legal">Usamos estos datos solo para identificar tu deuda en el sistema y mostrarte las alternativas para cancelarla o refinanciarla.</div>
+        </form>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section" id="como-funciona">
+      <h2 class="section-title">¿Cómo funciona esto?</h2>
+      <p class="section-sub">Detrás de esta web hay un sistema (CRM) que trabaja con tu deuda. Vos solo completás tus datos y el sistema devuelve la información.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-pill">1</div>
+          <h3>Buscamos tu deuda</h3>
+          <p>Con tu mail, celular y cédula el sistema localiza tu deuda y calcula el saldo actualizado en pesos uruguayos.</p>
+        </div>
+        <div class="card">
+          <div class="card-pill">2</div>
+          <h3>Te mostramos opciones</h3>
+          <p>Ves en pantalla si podés cancelar al contado, refinanciar en cuotas o hacer un ofrecimiento fuera de pauta.</p>
+        </div>
+        <div class="card">
+          <div class="card-pill">3</div>
+          <h3>Elegís cómo seguir</h3>
+          <p>Cuando elegís una opción, te explicamos cómo abonar: canales de pago, fechas y referencias.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS & PASOS CONCRETOS -->
+    <section class="section">
+      <h2 class="section-title">Lo que ganás al poner tu deuda sobre la mesa</h2>
+      <p class="section-sub">Nada de sorpresas. Ves números concretos y elegís el camino que mejor se adapte a tu realidad acá en Uruguay.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Saldo al día</h3>
+          <p>El sistema consulta tu deuda actualizada, sin suposiciones ni "después te avisamos".</p>
+        </div>
+        <div class="card">
+          <h3>Diferentes salidas</h3>
+          <p>Podés cancelar, refinanciar en cuotas o proponer un pago alternativo para que lo revisen.</p>
+        </div>
+        <div class="card">
+          <h3>Todo explicado paso a paso</h3>
+          <p>Te guiamos con un lenguaje simple, sin tecnicismos ni letra chica escondida.</p>
+        </div>
+        <div class="card">
+          <h3>Más tranquilidad</h3>
+          <p>Cuando sabés cuánto debés y qué opciones tenés, la cabeza descansa y podés organizar mejor tu mes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI PASOS LISTA -->
+    <section class="section">
+      <h2 class="section-title">¿Qué pasa después de completar el formulario?</h2>
+      <ul class="steps-list">
+        <li>
+          <div class="step-index">1</div>
+          <div>Enviamos tus datos al CRM para que busque tu deuda en el sistema.</div>
+        </li>
+        <li>
+          <div class="step-index">2</div>
+          <div>El sistema devuelve el saldo y las alternativas disponibles para tu caso.</div>
+        </li>
+        <li>
+          <div class="step-index">3</div>
+          <div>Se abre un panel emergente donde ves las opciones de cancelación, refinanciación u ofrecimiento.</div>
+        </li>
+        <li>
+          <div class="step-index">4</div>
+          <div>Al aceptar una opción, te mostramos cómo y dónde pagar para que el movimiento quede registrado.</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-section">
+      <h2>Si vivís en Uruguay, hoy podés saber cuánto debés y cómo salir</h2>
+      <p>Completás tres datos, el sistema consulta tu deuda y te muestra todas las opciones. Sin llamados incómodos, sin vueltas.</p>
+      <div class="hero-ctas" style="justify-content:center;">
+        <button class="btn-primary" onclick="scrollToForm()">Resolver mi deuda ahora</button>
+        <button class="btn-ghost" onclick="scrollToForm()">Completar formulario</button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-q">¿La consulta tiene costo?</div>
+          <div class="faq-a">No. Completar el formulario y ver las opciones que devuelve el sistema es gratuito. Si después aceptás una propuesta, se aplican las condiciones que veas en pantalla.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Esto es solo para Uruguay?</div>
+          <div class="faq-a">Sí, esta página está pensada para personas que viven en Uruguay y tienen deudas con entidades locales.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Qué significa "ofrecimiento fuera de pauta"?</div>
+          <div class="faq-a">Es cuando la propuesta estándar no te sirve y querés plantear otra forma de pago (por ejemplo, menos monto al contado o más cuotas). El sistema lo envía a revisión.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Cómo sé cómo y dónde pagar?</div>
+          <div class="faq-a">Al aceptar una opción, el panel te muestra los pasos para abonar: medios de pago habilitados, vencimientos y referencias necesarias.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Adiós Deuda Uruguay. Todos los derechos reservados. · Este sitio no reemplaza asesoramiento legal o financiero personalizado. · <a href="#formulario" onclick="scrollToForm()">Completá el formulario</a>
+  </footer>
+
+  <!-- MODAL OPCIONES DE DEUDA -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Opciones para resolver tu deuda</div>
+        <button class="modal-close" type="button" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalResumen">Acá vas a ver el saldo estimado de tu deuda y las alternativas que devuelve el sistema.</p>
+
+        <div class="modal-options">
+          <button class="modal-option-btn" type="button" onclick="seleccionarOpcion('cancelar')">Cancelar la deuda con un pago único</button>
+          <button class="modal-option-btn" type="button" onclick="seleccionarOpcion('refinanciar')">Refinanciar en cuotas</button>
+          <button class="modal-option-btn" type="button" onclick="mostrarOferta()">Hacer un ofrecimiento fuera de pauta</button>
+        </div>
+
+        <div class="offer-box" id="offerBox" style="display:none;">
+          <label for="montoOferta">Tu ofrecimiento (monto o propuesta)</label>
+          <input id="montoOferta" type="text" placeholder="Ej: Puedo pagar X ahora y el resto en tantas cuotas" />
+          <button class="btn-full" type="button" onclick="enviarOferta()">Enviar ofrecimiento</button>
+        </div>
+
+        <div class="payment-info" id="paymentInfo" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function scrollToForm() {
+      const el = document.getElementById('formulario');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Envío a CRM (placeholder) y apertura del modal
+    document.getElementById('crmForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const cedula = document.getElementById('cedula').value.trim();
+
+      // OPCIÓN 1 (recomendada): llamar a un endpoint del CRM que devuelva la deuda en formato JSON.
+      // Ejemplo de estructura (reemplazar URL por la real, posiblemente bajo negociatudeuda.com.ar):
+      //
+      // fetch('https://negociatudeuda.com.ar/api/deuda', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ email, telefono, cedula })
+      // })
+      //   .then(res => res.json())
+      //   .then(data => {
+      //      // acá armás el texto del modal con data.saldo, data.opciones, etc.
+      //   });
+      //
+      // Mientras tanto, dejamos una simulación para que puedas ver el flujo:
+
+      const resumen = `Deuda identificada para la cédula ${cedula}.
+\nSaldo estimado al día de hoy: $120.000 (UYU).
+Tenés disponibles opciones de cancelación, refinanciación u ofrecimiento.`;
+      document.getElementById('modalResumen').textContent = resumen;
+
+      document.getElementById('offerBox').style.display = 'none';
+      document.getElementById('paymentInfo').style.display = 'none';
+
+      openModal();
+    });
+
+    function openModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.style.display = 'flex';
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.style.display = 'none';
+    }
+
+    function seleccionarOpcion(tipo) {
+      const paymentInfo = document.getElementById('paymentInfo');
+      document.getElementById('offerBox').style.display = 'none';
+      paymentInfo.style.display = 'block';
+
+      if (tipo === 'cancelar') {
+        paymentInfo.textContent = 'Elegiste cancelar la deuda con un pago único. El sistema debería mostrar acá los medios de pago (por ejemplo, redes de cobranza, transferencia) y la fecha límite para aprovechar el beneficio.';
+      } else if (tipo === 'refinanciar') {
+        paymentInfo.textContent = 'Elegiste refinanciar la deuda. Acá se mostraría el detalle de cuotas, montos, vencimientos y cómo abonar cada una.';
+      }
+    }
+
+    function mostrarOferta() {
+      document.getElementById('offerBox').style.display = 'block';
+      document.getElementById('paymentInfo').style.display = 'none';
+    }
+
+    function enviarOferta() {
+      const oferta = document.getElementById('montoOferta').value.trim();
+      const paymentInfo = document.getElementById('paymentInfo');
+
+      if (!oferta) {
+        alert('Contanos cuál es tu ofrecimiento.');
+        return;
+      }
+
+      // Aquí podrías enviar el ofrecimiento al CRM, por ejemplo:
+      // fetch('https://negociatudeuda.com.ar/api/oferta', { ... })
+
+      paymentInfo.style.display = 'block';
+      paymentInfo.textContent = 'Tu ofrecimiento fue enviado para revisión. El sistema indicará acá si fue aceptado y cómo pagar en caso de aprobación.';
+    }
+  </script>
+</body>
+</html>
